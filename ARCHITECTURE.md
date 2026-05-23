@@ -1,24 +1,30 @@
 # Architecture
 
-`solid-overlay-viewer` is planned as a small, brand-neutral technical demonstrator with a web viewer, optional registration backend, synthetic data tools, and reproducible tests.
+`solid-overlay-viewer` is a small, brand-neutral technical demonstrator with a web viewer, planned optional registration backend, planned synthetic data tools, and planned reproducible tests.
 
 ## Components
 
 ### Web Viewer
 
-The viewer will provide the primary interactive experience:
+The viewer provides the primary interactive experience:
+
+- Synthetic mesh rendering generated in code.
+- Synthetic point-cloud rendering generated in code.
+- Shared 3D scene with orbit controls.
+- Visibility toggles for mesh and point cloud.
+- Dataset summary for the generated placeholder.
+
+Future viewer work may add:
 
 - Mesh loading for STL and, optionally, glTF/GLB.
 - Point-cloud loading for PLY.
-- Shared 3D scene with orbit controls.
-- Visibility toggles for mesh and point cloud.
 - Basic prealignment helpers such as centering and simple axis alignment.
 - Optional registration request to a backend API.
 - Display of transform and quality metrics.
 
 ### ICP API
 
-The optional backend will expose registration endpoints for synthetic experiments:
+The optional backend is not implemented yet. It is expected to expose registration endpoints for synthetic experiments:
 
 - Health endpoint.
 - ICP registration endpoint.
@@ -28,7 +34,7 @@ The optional backend will expose registration endpoints for synthetic experiment
 
 ### Tools
 
-The tools folder will contain scripts for:
+The tools folder is currently a placeholder. It is expected to contain scripts for:
 
 - Generating synthetic mesh assets.
 - Sampling synthetic point clouds from mesh surfaces.
@@ -38,7 +44,7 @@ The tools folder will contain scripts for:
 
 ### Tests
 
-Tests should use small synthetic fixtures only. They should verify:
+Tests are planned. They should use small synthetic fixtures only and verify:
 
 - Synthetic asset generation.
 - Transform math.

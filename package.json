@@ -1,0 +1,19 @@
+{
+  "name": "solid-overlay-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A brand-neutral technical demonstrator for overlaying a solid 3D mesh with point-cloud data.",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "apps/viewer"
+  ],
+  "scripts": {
+    "dev": "npm --workspace apps/viewer run dev",
+    "build": "npm --workspace apps/viewer run build",
+    "lint": "npm --workspace apps/viewer run lint",
+    "typecheck": "npm --workspace apps/viewer run typecheck"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

@@ -13,7 +13,7 @@ The project is intended to show reusable patterns for:
 
 ## Current Status
 
-This repository is a clean public scaffold. It does not yet contain a runnable viewer, backend implementation, generated demo assets, real-world scan data, screenshots, videos, or identifiable files.
+This repository contains an initial minimal viewer app. It renders a synthetic mesh placeholder and synthetic point-cloud placeholder generated in code. It does not contain a backend implementation, real-world scan data, screenshots, videos, or identifiable files.
 
 ## Public-Safe Data Policy
 

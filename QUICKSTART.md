@@ -1,6 +1,6 @@
 # Quickstart
 
-This repository is currently a clean scaffold for a future 3D mesh and point-cloud overlay viewer. It does not yet include a runnable application, backend service, or generated demo assets.
+This repository includes a minimal Next.js viewer that renders synthetic in-code geometry. It does not yet include a backend service or file-based demo assets.
 
 ## Prerequisites
 
@@ -11,7 +11,30 @@ The planned implementation is expected to use:
 - Three.js or React Three Fiber for 3D rendering.
 - FastAPI and Open3D for optional server-side ICP registration.
 
-Exact installation commands will be added once the viewer and backend are implemented.
+Install dependencies from the repository root:
+
+```bash
+npm install
+```
+
+Start the viewer:
+
+```bash
+npm run dev
+```
+
+Build the viewer:
+
+```bash
+npm run build
+```
+
+Run checks:
+
+```bash
+npm run lint
+npm run typecheck
+```
 
 ## Current Local Checks
 
@@ -24,18 +47,14 @@ find . -maxdepth 3 -type f | sort
 
 ## Planned Viewer Workflow
 
-1. Generate or load synthetic mesh and point-cloud assets.
-2. Start the web viewer.
-3. Toggle mesh and point-cloud visibility.
-4. Apply prealignment helpers.
-5. Optionally call the ICP backend.
-6. Inspect recovered transform metrics.
+1. Open the local viewer.
+2. Toggle mesh and point-cloud visibility.
+3. Orbit the camera around the synthetic scene.
+4. Inspect the deterministic synthetic dataset summary.
 
 ## Planned Backend Workflow
 
-1. Start the optional ICP API.
-2. Send sampled source and target point sets to the registration endpoint.
-3. Receive the estimated transformation matrix and quality metrics.
+The optional ICP API is not implemented yet.
 
 ## Data Rule
 
