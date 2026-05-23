@@ -2,6 +2,8 @@
 
 `solid-overlay-viewer` is a brand-neutral open-source technical demonstrator for overlaying a solid 3D mesh with point-cloud data and experimenting with alignment workflows.
 
+![Synthetic mesh and point-cloud overlay demo](./apps/viewer/public/screenshots/viewer-demo.png)
+
 The project is intended to show reusable patterns for:
 
 - Loading and displaying mesh assets such as STL or glTF/GLB.
@@ -17,7 +19,7 @@ This repository contains an initial minimal viewer app. It loads a generated syn
 
 The repository also includes the deterministic generator that creates those demo files from simple in-code geometry.
 
-The public MVP is client-side first. It does not require a hosted backend, cloud API, or managed service. If an ICP service is added later, it will be documented as optional local or self-hosted infrastructure.
+The public MVP is an early technical demonstrator. It is client-side first, uses synthetic data only, and does not require a hosted backend, cloud API, or managed service. If an ICP service is added later, it will be documented as optional local or self-hosted infrastructure.
 
 ## Public-Safe Data Policy
 

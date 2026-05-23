@@ -61,3 +61,7 @@ tmp/
 !apps/viewer/public/demo/*.stl
 !apps/viewer/public/demo/*.ply
 !apps/viewer/public/demo/*.json
+
+# Reviewed public screenshots
+!apps/viewer/public/screenshots/
+!apps/viewer/public/screenshots/viewer-demo.png
