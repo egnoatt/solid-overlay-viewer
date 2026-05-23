@@ -13,9 +13,9 @@ The project is intended to show reusable patterns for:
 
 ## Current Status
 
-This repository contains an initial minimal viewer app. It renders a synthetic mesh placeholder and synthetic point-cloud placeholder generated in code. It does not contain a backend implementation, real-world scan data, screenshots, videos, or identifiable files.
+This repository contains an initial minimal viewer app. It loads a generated synthetic STL mesh, a generated synthetic PLY point cloud, and JSON transform metadata from `apps/viewer/public/demo/`. It keeps an in-code fallback for resilience. It does not contain a backend implementation, real-world scan data, screenshots, videos, or identifiable files.
 
-The repository also includes a deterministic synthetic demo-data generator. Generated demo files live under `apps/viewer/public/demo/` and are created from simple in-code geometry.
+The repository also includes the deterministic generator that creates those demo files from simple in-code geometry.
 
 The public MVP is client-side first. It does not require a hosted backend, cloud API, or managed service. If an ICP service is added later, it will be documented as optional local or self-hosted infrastructure.
 

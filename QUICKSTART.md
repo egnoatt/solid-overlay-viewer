@@ -1,6 +1,6 @@
 # Quickstart
 
-This repository includes a minimal Next.js viewer that renders synthetic in-code geometry. It also includes a deterministic generator for file-based synthetic demo assets. The public MVP is client-side first and does not require a hosted backend or cloud API.
+This repository includes a minimal Next.js viewer that loads generated synthetic demo files from `apps/viewer/public/demo/`. It also keeps an in-code fallback if those files cannot be loaded. The public MVP is client-side first and does not require a hosted backend or cloud API.
 
 ## Prerequisites
 
@@ -50,7 +50,7 @@ The generated files are written to `apps/viewer/public/demo/`:
 - `synthetic_point_cloud.ply`
 - `synthetic_transform.json`
 
-The current viewer still uses in-code geometry. Loading these files in the viewer is planned for a later step.
+The current viewer loads these files and displays basic transform metadata. It uses in-code fallback geometry only if file loading fails.
 
 ## Current Local Checks
 
@@ -66,7 +66,7 @@ find . -maxdepth 3 -type f | sort
 1. Open the local viewer.
 2. Toggle mesh and point-cloud visibility.
 3. Orbit the camera around the synthetic scene.
-4. Inspect the deterministic synthetic dataset summary.
+4. Inspect the deterministic synthetic dataset metadata.
 
 ## Planned Backend Workflow
 

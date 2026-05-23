@@ -2,9 +2,9 @@
 
 This app is the first minimal technical baseline for `solid-overlay-viewer`.
 
-It renders a synthetic mesh placeholder and a synthetic point-cloud placeholder in a shared 3D scene. The point cloud is generated in code from simple geometry with a deterministic transform and small synthetic noise. No backend calls, real assets, screenshots, videos, or external datasets are used.
+It loads a generated synthetic mesh, generated synthetic point cloud, and generated transform metadata in a shared 3D scene. No backend calls, real assets, screenshots, videos, or external datasets are used.
 
-The repository also includes generated synthetic demo files under `public/demo/`. The current viewer does not load those files yet; it still uses in-code geometry for the first minimal baseline.
+The repository includes generated synthetic demo files under `public/demo/`. The viewer keeps an in-code fallback if those files cannot be loaded.
 
 ## Commands
 
@@ -29,8 +29,8 @@ python3 tools/generate_synthetic_data.py
 - Mesh visibility toggle.
 - Point-cloud visibility toggle.
 - Camera orbit controls.
-- Synthetic in-code data only.
-- Generated demo files available for later file-loading work.
+- File-backed synthetic STL, PLY, and JSON metadata loading.
+- In-code fallback geometry for resilience.
 - No ICP backend integration yet.
 
 ## Disclaimer

@@ -2,12 +2,32 @@
 
 import { OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
+import { PLYLoader } from "three/examples/jsm/loaders/PLYLoader.js";
+import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
+
+const DEMO_MESH_URL = "/demo/synthetic_reference.stl";
+const DEMO_POINT_CLOUD_URL = "/demo/synthetic_point_cloud.ply";
+const DEMO_METADATA_URL = "/demo/synthetic_transform.json";
+
+type LoadStatus = "loading" | "file" | "fallback";
 
 type BoxSpec = {
   center: THREE.Vector3;
   size: THREE.Vector3;
+};
+
+type DemoMetadata = {
+  dataset: string;
+  mesh_file: string;
+  noise_sigma: number;
+  point_cloud_file: string;
+  point_count: number;
+  rotation_degrees_xyz: number[];
+  seed: number;
+  translation: number[];
+  units: string;
 };
 
 const SYNTHETIC_BOXES: BoxSpec[] = [
@@ -24,6 +44,18 @@ const SYNTHETIC_BOXES: BoxSpec[] = [
     size: new THREE.Vector3(0.45, 0.45, 0.7)
   }
 ];
+
+const FALLBACK_METADATA: DemoMetadata = {
+  dataset: "in-code fallback",
+  mesh_file: "generated in code",
+  noise_sigma: 0.0175,
+  point_cloud_file: "generated in code",
+  point_count: 1800,
+  rotation_degrees_xyz: [6.875494, -4.583662, 12.605071],
+  seed: 20260523,
+  translation: [0.35, -0.18, 0.24],
+  units: "arbitrary"
+};
 
 function seededRandom(seed: number) {
   let value = seed >>> 0;
@@ -55,16 +87,15 @@ function sampleBoxSurface(box: BoxSpec, random: () => number) {
 }
 
 function createSyntheticPointCloud() {
-  const random = seededRandom(20260523);
+  const random = seededRandom(FALLBACK_METADATA.seed);
   const transform = new THREE.Matrix4().compose(
-    new THREE.Vector3(0.35, -0.18, 0.24),
+    new THREE.Vector3(...FALLBACK_METADATA.translation),
     new THREE.Quaternion().setFromEuler(new THREE.Euler(0.12, -0.08, 0.22)),
     new THREE.Vector3(1, 1, 1)
   );
   const points: number[] = [];
-  const sampleCount = 1800;
 
-  for (let index = 0; index < sampleCount; index += 1) {
+  for (let index = 0; index < FALLBACK_METADATA.point_count; index += 1) {
     const box = SYNTHETIC_BOXES[index % SYNTHETIC_BOXES.length];
     const point = sampleBoxSurface(box, random).applyMatrix4(transform);
     point.x += (random() - 0.5) * 0.035;
@@ -79,7 +110,31 @@ function createSyntheticPointCloud() {
   return geometry;
 }
 
-function SyntheticMesh({ visible }: { visible: boolean }) {
+function formatVector(values: number[]) {
+  return values.map((value) => value.toFixed(3)).join(", ");
+}
+
+function statusLabel(status: LoadStatus) {
+  if (status === "file") return "loaded from demo file";
+  if (status === "loading") return "loading file, showing fallback";
+  return "using in-code fallback";
+}
+
+function FileBackedMesh({
+  geometry,
+  visible
+}: {
+  geometry: THREE.BufferGeometry | null;
+  visible: boolean;
+}) {
+  if (geometry) {
+    return (
+      <mesh geometry={geometry} visible={visible}>
+        <meshStandardMaterial color="#7dd3fc" roughness={0.72} metalness={0.05} transparent opacity={0.72} />
+      </mesh>
+    );
+  }
+
   return (
     <group visible={visible}>
       <mesh position={[0, 0, 0]}>
@@ -98,11 +153,18 @@ function SyntheticMesh({ visible }: { visible: boolean }) {
   );
 }
 
-function SyntheticPointCloud({ visible }: { visible: boolean }) {
-  const geometry = useMemo(() => createSyntheticPointCloud(), []);
+function FileBackedPointCloud({
+  geometry,
+  visible
+}: {
+  geometry: THREE.BufferGeometry | null;
+  visible: boolean;
+}) {
+  const fallbackGeometry = useMemo(() => createSyntheticPointCloud(), []);
+  const activeGeometry = geometry ?? fallbackGeometry;
 
   return (
-    <points geometry={geometry} visible={visible}>
+    <points geometry={activeGeometry} visible={visible}>
       <pointsMaterial color="#facc15" size={0.035} sizeAttenuation />
     </points>
   );
@@ -111,6 +173,67 @@ function SyntheticPointCloud({ visible }: { visible: boolean }) {
 export default function SyntheticOverlayViewer() {
   const [showMesh, setShowMesh] = useState(true);
   const [showPointCloud, setShowPointCloud] = useState(true);
+  const [meshGeometry, setMeshGeometry] = useState<THREE.BufferGeometry | null>(null);
+  const [pointCloudGeometry, setPointCloudGeometry] = useState<THREE.BufferGeometry | null>(null);
+  const [metadata, setMetadata] = useState<DemoMetadata | null>(null);
+  const [meshStatus, setMeshStatus] = useState<LoadStatus>("loading");
+  const [pointCloudStatus, setPointCloudStatus] = useState<LoadStatus>("loading");
+  const [metadataStatus, setMetadataStatus] = useState<LoadStatus>("loading");
+
+  useEffect(() => {
+    let active = true;
+    const stlLoader = new STLLoader();
+    const plyLoader = new PLYLoader();
+
+    stlLoader
+      .loadAsync(DEMO_MESH_URL)
+      .then((geometry) => {
+        if (!active) return;
+        geometry.computeBoundingBox();
+        geometry.computeBoundingSphere();
+        setMeshGeometry(geometry);
+        setMeshStatus("file");
+      })
+      .catch(() => {
+        if (active) setMeshStatus("fallback");
+      });
+
+    plyLoader
+      .loadAsync(DEMO_POINT_CLOUD_URL)
+      .then((geometry) => {
+        if (!active) return;
+        geometry.computeBoundingBox();
+        geometry.computeBoundingSphere();
+        setPointCloudGeometry(geometry);
+        setPointCloudStatus("file");
+      })
+      .catch(() => {
+        if (active) setPointCloudStatus("fallback");
+      });
+
+    fetch(DEMO_METADATA_URL)
+      .then((response) => {
+        if (!response.ok) throw new Error(`Unable to load metadata: ${response.status}`);
+        return response.json() as Promise<DemoMetadata>;
+      })
+      .then((data) => {
+        if (!active) return;
+        setMetadata(data);
+        setMetadataStatus("file");
+      })
+      .catch(() => {
+        if (active) {
+          setMetadata(FALLBACK_METADATA);
+          setMetadataStatus("fallback");
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const activeMetadata = metadata ?? FALLBACK_METADATA;
 
   return (
     <section className="viewer-layout" aria-label="Synthetic overlay viewer">
@@ -126,8 +249,8 @@ export default function SyntheticOverlayViewer() {
           <directionalLight position={[4, 5, 6]} intensity={1.6} />
           <directionalLight position={[-3, -2, 4]} intensity={0.45} />
           <gridHelper args={[6, 12, "#334155", "#263244"]} position={[0, 0, -0.42]} />
-          <SyntheticMesh visible={showMesh} />
-          <SyntheticPointCloud visible={showPointCloud} />
+          <FileBackedMesh geometry={meshGeometry} visible={showMesh} />
+          <FileBackedPointCloud geometry={pointCloudGeometry} visible={showPointCloud} />
           <OrbitControls makeDefault enableDamping dampingFactor={0.08} />
         </Canvas>
       </div>
@@ -162,16 +285,46 @@ export default function SyntheticOverlayViewer() {
         </section>
 
         <section className="panel-section">
+          <h2>Files</h2>
+          <ul className="metric-list">
+            <li>
+              <strong>Mesh:</strong> {statusLabel(meshStatus)}
+            </li>
+            <li>
+              <strong>Point cloud:</strong> {statusLabel(pointCloudStatus)}
+            </li>
+            <li>
+              <strong>Metadata:</strong> {statusLabel(metadataStatus)}
+            </li>
+          </ul>
+        </section>
+
+        <section className="panel-section">
           <h2>Dataset</h2>
           <ul className="metric-list">
             <li>
-              <strong>Source:</strong> generated in code
+              <strong>Name:</strong> {activeMetadata.dataset}
             </li>
             <li>
-              <strong>Points:</strong> 1800
+              <strong>Seed:</strong> {activeMetadata.seed}
             </li>
             <li>
-              <strong>Backend:</strong> not connected
+              <strong>Points:</strong> {activeMetadata.point_count}
+            </li>
+            <li>
+              <strong>Noise:</strong> {activeMetadata.noise_sigma}
+            </li>
+            <li>
+              <strong>Translation:</strong> {formatVector(activeMetadata.translation)}
+            </li>
+            <li>
+              <strong>Rotation:</strong> {formatVector(activeMetadata.rotation_degrees_xyz)}
+            </li>
+            <li>
+              <strong>Units:</strong> {activeMetadata.units}
+            </li>
+            <li>
+              <strong>Backend:</strong> not required
             </li>
           </ul>
         </section>

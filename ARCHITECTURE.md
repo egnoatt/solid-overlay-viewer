@@ -1,6 +1,6 @@
 # Architecture
 
-`solid-overlay-viewer` is a small, brand-neutral technical demonstrator with a client-side web viewer, planned optional local registration service, planned synthetic data tools, and planned reproducible tests.
+`solid-overlay-viewer` is a small, brand-neutral technical demonstrator with a client-side web viewer, planned optional local registration service, a deterministic synthetic data generator, and planned reproducible tests.
 
 ## Components
 
@@ -8,17 +8,20 @@
 
 The viewer provides the primary interactive experience:
 
-- Synthetic mesh rendering generated in code.
-- Synthetic point-cloud rendering generated in code.
+- File-backed synthetic STL mesh rendering from `public/demo/`.
+- File-backed synthetic PLY point-cloud rendering from `public/demo/`.
+- File-backed synthetic JSON metadata loading from `public/demo/`.
 - Shared 3D scene with orbit controls.
 - Visibility toggles for mesh and point cloud.
-- Dataset summary for the generated placeholder.
+- Dataset summary from generated transform metadata.
 - No hosted backend, cloud API, or managed service dependency.
+
+The viewer keeps in-code fallback geometry if the generated demo files cannot be loaded.
 
 Future viewer work may add:
 
-- Mesh loading for STL and, optionally, glTF/GLB.
-- Point-cloud loading for PLY.
+- User-selectable demo files.
+- Optional glTF/GLB mesh loading.
 - Basic prealignment helpers such as centering and simple axis alignment.
 - Optional registration request to a local or self-hosted API.
 - Display of transform and quality metrics.
@@ -35,13 +38,14 @@ The optional ICP API is not implemented yet. It is not part of the public MVP an
 
 ### Tools
 
-The tools folder is currently a placeholder. It is expected to contain scripts for:
+The tools folder currently includes `tools/generate_synthetic_data.py`, which generates the public-safe synthetic STL, PLY, and JSON demo files used by the viewer.
 
-- Generating synthetic mesh assets.
-- Sampling synthetic point clouds from mesh surfaces.
-- Applying known transformations.
-- Adding controlled noise, outliers, and partial coverage.
-- Running repeatable accuracy experiments.
+Future tools work may add:
+
+- Additional synthetic geometry variants.
+- Controlled outlier scenarios.
+- Partial coverage scenarios.
+- Repeatable experiment runners.
 
 ### Tests
 
@@ -60,6 +64,7 @@ Synthetic mesh
   -> sampled point cloud
   -> known transform
   -> optional noise and outliers
+  -> generated STL, PLY, and JSON files
   -> viewer overlay
   -> optional local/self-hosted ICP API
   -> estimated transform
