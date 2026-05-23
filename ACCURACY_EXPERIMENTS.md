@@ -18,6 +18,12 @@ Recommended first asset:
 - Dimensions expressed in arbitrary units.
 - No real object, organization-specific object, scan, screenshot, or captured model.
 
+The current generator in `tools/generate_synthetic_data.py` creates this first synthetic dataset as:
+
+- `apps/viewer/public/demo/synthetic_reference.stl`
+- `apps/viewer/public/demo/synthetic_point_cloud.ply`
+- `apps/viewer/public/demo/synthetic_transform.json`
+
 ## Generated Point Cloud
 
 The point cloud should be generated from the synthetic mesh by:
@@ -42,6 +48,8 @@ Each generated dataset should include metadata:
   "partial_coverage": false
 }
 ```
+
+The current metadata is written to `synthetic_transform.json` and includes the fixed seed, point count, translation, rotation, noise setting, source filenames, and synthetic box definitions.
 
 ## Metrics
 

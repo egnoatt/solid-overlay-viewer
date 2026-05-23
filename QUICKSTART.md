@@ -1,6 +1,6 @@
 # Quickstart
 
-This repository includes a minimal Next.js viewer that renders synthetic in-code geometry. It does not yet include a backend service or file-based demo assets.
+This repository includes a minimal Next.js viewer that renders synthetic in-code geometry. It also includes a deterministic generator for file-based synthetic demo assets. It does not yet include a backend service.
 
 ## Prerequisites
 
@@ -35,6 +35,22 @@ Run checks:
 npm run lint
 npm run typecheck
 ```
+
+## Generate Synthetic Demo Files
+
+The repository includes a deterministic generator for public-safe demo files:
+
+```bash
+python3 tools/generate_synthetic_data.py
+```
+
+The generated files are written to `apps/viewer/public/demo/`:
+
+- `synthetic_reference.stl`
+- `synthetic_point_cloud.ply`
+- `synthetic_transform.json`
+
+The current viewer still uses in-code geometry. Loading these files in the viewer is planned for a later step.
 
 ## Current Local Checks
 

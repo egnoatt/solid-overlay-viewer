@@ -55,3 +55,9 @@ tmp/
 *.jpg
 *.jpeg
 *.webp
+
+# Reviewed synthetic demo assets
+!apps/viewer/public/demo/
+!apps/viewer/public/demo/*.stl
+!apps/viewer/public/demo/*.ply
+!apps/viewer/public/demo/*.json

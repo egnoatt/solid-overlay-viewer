@@ -1,0 +1,83 @@
+{
+  "boxes": [
+    {
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        2.6,
+        1.2,
+        0.8
+      ]
+    },
+    {
+      "center": [
+        0.55,
+        0.15,
+        0.7
+      ],
+      "size": [
+        0.9,
+        0.7,
+        0.6
+      ]
+    },
+    {
+      "center": [
+        -0.85,
+        -0.35,
+        0.45
+      ],
+      "size": [
+        0.45,
+        0.45,
+        0.7
+      ]
+    }
+  ],
+  "dataset": "synthetic-asymmetric-bracket",
+  "description": "Synthetic mesh and transformed point cloud for overlay experiments.",
+  "disclaimer": "Technical demonstrator data only. Not validated for production, safety-critical, industrial, regulated, or metrology use.",
+  "mesh_file": "synthetic_reference.stl",
+  "noise_sigma": 0.0125,
+  "point_cloud_file": "synthetic_point_cloud.ply",
+  "point_count": 1800,
+  "rotation_degrees_xyz": [
+    6.875494,
+    -4.583662,
+    12.605071
+  ],
+  "rotation_matrix": [
+    [
+      0.972776245,
+      -0.225996427,
+      -0.051302945
+    ],
+    [
+      0.217531652,
+      0.966791665,
+      -0.134141182
+    ],
+    [
+      0.079914688,
+      0.11932934,
+      0.989633342
+    ]
+  ],
+  "scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "schema_version": 1,
+  "seed": 20260523,
+  "source": "Generated in code. No real scans, real models, screenshots, videos, or external assets.",
+  "translation": [
+    0.35,
+    -0.18,
+    0.24
+  ],
+  "units": "arbitrary"
+}

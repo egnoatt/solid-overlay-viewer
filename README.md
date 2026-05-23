@@ -15,6 +15,8 @@ The project is intended to show reusable patterns for:
 
 This repository contains an initial minimal viewer app. It renders a synthetic mesh placeholder and synthetic point-cloud placeholder generated in code. It does not contain a backend implementation, real-world scan data, screenshots, videos, or identifiable files.
 
+The repository also includes a deterministic synthetic demo-data generator. Generated demo files live under `apps/viewer/public/demo/` and are created from simple in-code geometry.
+
 ## Public-Safe Data Policy
 
 Only synthetic demo assets should be added to this repository. Real scans, restricted datasets, identifiable assets, credentials, logs, screenshots, videos, deployment artifacts, or generated support bundles should not be committed.
@@ -27,6 +29,22 @@ services/icp-api/     Optional FastAPI/Open3D ICP backend
 tools/                Synthetic data and experiment utilities
 tests/fixtures/       Small synthetic test fixtures
 ```
+
+## Synthetic Demo Data
+
+Generate the demo mesh, point cloud, and transform metadata with:
+
+```bash
+python3 tools/generate_synthetic_data.py
+```
+
+The generator writes:
+
+- `apps/viewer/public/demo/synthetic_reference.stl`
+- `apps/viewer/public/demo/synthetic_point_cloud.ply`
+- `apps/viewer/public/demo/synthetic_transform.json`
+
+These files are generated from code using a fixed random seed. They are not real scans or external assets.
 
 ## Documentation
 

@@ -29,6 +29,8 @@ Synthetic assets should be:
 - Free of real-world branding or identifiers.
 - Suitable for public review and reuse.
 
+The approved demo location for reviewed generated assets is `apps/viewer/public/demo/`.
+
 ## Review Before Commit
 
 Before committing generated assets, run a public-boundary scan and manually inspect:
