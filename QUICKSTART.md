@@ -1,6 +1,6 @@
 # Quickstart
 
-This repository includes a minimal Next.js viewer that renders synthetic in-code geometry. It also includes a deterministic generator for file-based synthetic demo assets. It does not yet include a backend service.
+This repository includes a minimal Next.js viewer that renders synthetic in-code geometry. It also includes a deterministic generator for file-based synthetic demo assets. The public MVP is client-side first and does not require a hosted backend or cloud API.
 
 ## Prerequisites
 
@@ -9,7 +9,7 @@ The planned implementation is expected to use:
 - Node.js for the web viewer.
 - Python for synthetic data generation and optional ICP backend experiments.
 - Three.js or React Three Fiber for 3D rendering.
-- FastAPI and Open3D for optional server-side ICP registration.
+- FastAPI and Open3D only if a local or self-hosted ICP service is added later.
 
 Install dependencies from the repository root:
 
@@ -70,7 +70,7 @@ find . -maxdepth 3 -type f | sort
 
 ## Planned Backend Workflow
 
-The optional ICP API is not implemented yet.
+The optional ICP API is not implemented yet. No hosted backend is required for the current project. If added later, the ICP API will be local or self-hosted and optional.
 
 ## Data Rule
 

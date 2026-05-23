@@ -1,6 +1,6 @@
 # Architecture
 
-`solid-overlay-viewer` is a small, brand-neutral technical demonstrator with a web viewer, planned optional registration backend, planned synthetic data tools, and planned reproducible tests.
+`solid-overlay-viewer` is a small, brand-neutral technical demonstrator with a client-side web viewer, planned optional local registration service, planned synthetic data tools, and planned reproducible tests.
 
 ## Components
 
@@ -13,18 +13,19 @@ The viewer provides the primary interactive experience:
 - Shared 3D scene with orbit controls.
 - Visibility toggles for mesh and point cloud.
 - Dataset summary for the generated placeholder.
+- No hosted backend, cloud API, or managed service dependency.
 
 Future viewer work may add:
 
 - Mesh loading for STL and, optionally, glTF/GLB.
 - Point-cloud loading for PLY.
 - Basic prealignment helpers such as centering and simple axis alignment.
-- Optional registration request to a backend API.
+- Optional registration request to a local or self-hosted API.
 - Display of transform and quality metrics.
 
 ### ICP API
 
-The optional backend is not implemented yet. It is expected to expose registration endpoints for synthetic experiments:
+The optional ICP API is not implemented yet. It is not part of the public MVP and is not required to run the viewer. If added later, it should be local or self-hosted, with no required hosted backend or cloud API dependency. It is expected to expose registration endpoints for synthetic experiments:
 
 - Health endpoint.
 - ICP registration endpoint.
@@ -60,7 +61,7 @@ Synthetic mesh
   -> known transform
   -> optional noise and outliers
   -> viewer overlay
-  -> optional ICP API
+  -> optional local/self-hosted ICP API
   -> estimated transform
   -> accuracy metrics
 ```

@@ -8,7 +8,7 @@ The project is intended to show reusable patterns for:
 - Loading and displaying point-cloud assets such as PLY.
 - Toggling mesh and point-cloud visibility in a shared 3D scene.
 - Applying simple prealignment helpers.
-- Optionally calling a FastAPI/Open3D backend for ICP registration experiments.
+- Optionally calling a local or self-hosted FastAPI/Open3D service for ICP registration experiments in a later phase.
 - Running reproducible accuracy experiments with synthetic data only.
 
 ## Current Status
@@ -17,6 +17,8 @@ This repository contains an initial minimal viewer app. It renders a synthetic m
 
 The repository also includes a deterministic synthetic demo-data generator. Generated demo files live under `apps/viewer/public/demo/` and are created from simple in-code geometry.
 
+The public MVP is client-side first. It does not require a hosted backend, cloud API, or managed service. If an ICP service is added later, it will be documented as optional local or self-hosted infrastructure.
+
 ## Public-Safe Data Policy
 
 Only synthetic demo assets should be added to this repository. Real scans, restricted datasets, identifiable assets, credentials, logs, screenshots, videos, deployment artifacts, or generated support bundles should not be committed.
@@ -24,8 +26,8 @@ Only synthetic demo assets should be added to this repository. Real scans, restr
 ## Planned Structure
 
 ```text
-apps/viewer/          Web viewer application
-services/icp-api/     Optional FastAPI/Open3D ICP backend
+apps/viewer/          Client-side web viewer application
+services/icp-api/     Placeholder for optional local/self-hosted ICP service
 tools/                Synthetic data and experiment utilities
 tests/fixtures/       Small synthetic test fixtures
 ```

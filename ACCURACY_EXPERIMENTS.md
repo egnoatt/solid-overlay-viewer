@@ -8,6 +8,8 @@ Measure whether the demo registration workflow can recover a known transformatio
 
 These experiments are for software validation of the demonstrator only. They are not metrology validation, calibration evidence, certification, or real-world performance claims.
 
+The public MVP does not require a hosted backend or cloud API. Initial experiments should be reproducible from generated files and local scripts. If ICP automation is added later, it should run through optional local or self-hosted tooling.
+
 ## Synthetic Asset Design
 
 Use an asymmetric synthetic mesh so that rotations are observable and ambiguous symmetries are reduced.
