@@ -1,0 +1,44 @@
+# solid-overlay-viewer
+
+`solid-overlay-viewer` is a brand-neutral open-source technical demonstrator for overlaying a solid 3D mesh with point-cloud data and experimenting with alignment workflows.
+
+The project is intended to show reusable patterns for:
+
+- Loading and displaying mesh assets such as STL or glTF/GLB.
+- Loading and displaying point-cloud assets such as PLY.
+- Toggling mesh and point-cloud visibility in a shared 3D scene.
+- Applying simple prealignment helpers.
+- Optionally calling a FastAPI/Open3D backend for ICP registration experiments.
+- Running reproducible accuracy experiments with synthetic data only.
+
+## Current Status
+
+This repository is a clean public scaffold. It does not yet contain a runnable viewer, backend implementation, generated demo assets, real-world scan data, screenshots, videos, or identifiable files.
+
+## Public-Safe Data Policy
+
+Only synthetic demo assets should be added to this repository. Real scans, restricted datasets, identifiable assets, credentials, logs, screenshots, videos, deployment artifacts, or generated support bundles should not be committed.
+
+## Planned Structure
+
+```text
+apps/viewer/          Web viewer application
+services/icp-api/     Optional FastAPI/Open3D ICP backend
+tools/                Synthetic data and experiment utilities
+tests/fixtures/       Small synthetic test fixtures
+```
+
+## Documentation
+
+- [QUICKSTART.md](./QUICKSTART.md)
+- [ARCHITECTURE.md](./ARCHITECTURE.md)
+- [ACCURACY_EXPERIMENTS.md](./ACCURACY_EXPERIMENTS.md)
+- [DATA_POLICY.md](./DATA_POLICY.md)
+
+## Disclaimer
+
+This project is a technical demonstrator. It uses synthetic data only. It is not validated for production, safety-critical, industrial, regulated, or metrology use. Accuracy experiments should not be interpreted as certification, calibration, or performance claims for real-world measurement systems.
+
+## License
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](./LICENSE).

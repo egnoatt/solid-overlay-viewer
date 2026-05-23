@@ -1,0 +1,56 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Next.js
+.next/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Build and coverage output
+dist/
+build/
+coverage/
+
+# Generated demo artifacts
+generated/
+tmp/
+*.zip
+
+# Large binary assets should be reviewed before commit
+*.stl
+*.ply
+*.glb
+*.gltf
+*.mp4
+*.mov
+*.png
+*.jpg
+*.jpeg
+*.webp
